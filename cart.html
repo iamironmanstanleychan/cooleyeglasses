@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Your Cart — Cooley Eyeglasses</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+  <main id="content" class="wrap">
+    <h1>Your Cart</h1>
+    <p class="msg" id="cart-message" hidden="hidden"></p>
+    <div id="cart-root"></div>
+    <section class="summary" id="summary"></section>
+    <div class="coupon-row">
+      <label class="field" for="coupon-code">Coupon code
+        <input id="coupon-code" type="text" />
+      </label>
+      <button id="apply-coupon" type="button">Apply</button>
+      <button class="btn-ghost" id="remove-coupon" type="button">Remove Coupon</button>
+    </div>
+    <p><a class="btn" href="checkout.html">Proceed to Checkout</a></p>
+  </main>
+  <div id="site-footer"></div>
+  <script src="products.js"></script>
+  <script src="store.js"></script>
+  <script src="cart.js"></script>
+</body>
+</html>

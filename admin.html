@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Store Admin — Cooley Eyeglasses</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <main class="admin-gate" id="admin-gate">
+    <form class="gate-card" id="admin-login-form">
+      <a class="back-link" href="index.html">Customer storefront</a>
+      <h1>Store Administration</h1>
+      <p>Enter the administrator password to continue.</p>
+      <label class="field" for="admin-password">Password
+        <input id="admin-password" type="password" autocomplete="current-password" maxlength="128" required="required" />
+      </label>
+      <p class="gate-message" id="admin-login-message" hidden="hidden" role="alert"></p>
+      <button type="submit">Unlock Admin</button>
+    </form>
+  </main>
+  <main class="admin-page" id="admin-dashboard" hidden="hidden">
+    <aside class="idle-warning" id="admin-idle-warning" hidden="hidden" role="alert" aria-live="assertive">
+      <p>Auto-locking Store Admin due to inactivity in <strong><span id="admin-idle-countdown">30</span>s...</strong></p>
+      <button id="stay-logged-in" type="button">Stay Logged In</button>
+    </aside>
+    <header class="admin-header">
+      <div>
+        <a class="back-link" href="index.html">Customer storefront</a>
+        <h1>Store Administration</h1>
+      </div>
+      <button class="btn-ghost" id="lock-admin" type="button">Lock Admin</button>
+    </header>
+    <p class="msg" id="admin-message" hidden="hidden" role="status"></p>
+    <nav class="admin-tabs" aria-label="Administration sections">
+      <button class="admin-tab is-active" type="button" data-panel="admin-products">Products</button>
+      <button class="admin-tab" type="button" data-panel="admin-users">Users</button>
+      <button class="admin-tab" type="button" data-panel="admin-reviews">Reviews</button>
+      <button class="admin-tab" type="button" data-panel="admin-orders">Orders</button>
+    </nav>
+    <section class="admin-panel" id="admin-products">
+      <div class="section-head">
+        <h2>Product Catalog</h2>
+        <div class="actions">
+          <button id="new-product" type="button">New Product</button>
+          <button class="btn-ghost" id="export-products" type="button">Export products.js</button>
+        </div>
+      </div>
+      <div class="editor">
+        <h2 id="product-form-title">Add a product</h2>
+        <form id="product-form">
+          <div class="editor-grid">
+            <label class="field">Product ID<input id="product-id" type="text" /></label>
+            <label class="field">Brand<input id="product-brand" type="text" required="required" /></label>
+            <label class="field">Model<input id="product-model" type="text" required="required" /></label>
+            <label class="field">Category
+              <select id="product-category">
+                <option value="Eyeglasses">Eyeglasses</option>
+                <option value="Sunglasses">Sunglasses</option>
+                <option value="Sportsglasses">Sportsglasses</option>
+              </select>
+            </label>
+            <label class="field">Price (HKD)<input id="product-price" type="number" min="0" step="10" required="required" /></label>
+            <label class="field">Sale discount (%)<input id="product-discount" type="number" min="0" max="100" step="1" value="0" /></label>
+            <label class="field">Image 0<input id="product-image0" type="text" /></label>
+            <label class="field">Image 1<input id="product-image1" type="text" /></label>
+            <label class="field">Image 2<input id="product-image2" type="text" /></label>
+            <label class="field">Image 3<input id="product-image3" type="text" /></label>
+          </div>
+          <div class="form-flags">
+            <label class="checkline"><input id="product-is-new" type="checkbox" /> New</label>
+            <label class="checkline"><input id="product-is-best" type="checkbox" /> Best Seller</label>
+            <label class="checkline"><input id="product-is-sale" type="checkbox" /> Sale</label>
+            <label class="checkline"><input id="product-is-featured" type="checkbox" /> Featured</label>
+            <label class="checkline"><input id="product-no-stock" type="checkbox" /> No Stock</label>
+          </div>
+          <div class="actions">
+            <button type="submit">Save Product</button>
+            <button class="btn-ghost" id="reset-demo" type="button">Reset Demo Data</button>
+          </div>
+        </form>
+      </div>
+      <div class="filter-toolbar" aria-label="Filter products">
+        <div class="brand-filter-control">
+          <label>Brand
+            <select id="product-brand-filter">
+              <option value="">All Brands</option>
+            </select>
+          </label>
+          <button id="toggle-brand-visibility" type="button" disabled="disabled">Hide Brand</button>
+        </div>
+        <label>Category
+          <select id="product-category-filter">
+            <option value="">All Categories</option>
+            <option value="Eyeglasses">Eyeglasses</option>
+            <option value="Sunglasses">Sunglasses</option>
+            <option value="Sportsglasses">Sportsglasses</option>
+          </select>
+        </label>
+        <label>Stock
+          <select id="product-stock-filter">
+            <option value="">All Stock</option>
+            <option value="in-stock">In Stock</option>
+            <option value="no-stock">No Stock</option>
+          </select>
+        </label>
+      </div>
+      <template id="product-category-options">
+        <option value="Eyeglasses">Eyeglasses</option>
+        <option value="Sunglasses">Sunglasses</option>
+        <option value="Sportsglasses">Sportsglasses</option>
+      </template>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Thumb View</th><th scope="col">ID / Product</th><th scope="col">Category</th><th scope="col">Flags</th><th scope="col">Price</th><th scope="col">No Stock</th><th scope="col">Actions</th></tr></thead>
+          <tbody id="products-table"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="admin-panel" id="admin-users" hidden="hidden">
+      <h2>Registered Users</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Email</th><th scope="col">Name, phone, and address</th><th scope="col">WELCOME10</th><th scope="col">Actions</th></tr></thead>
+          <tbody id="users-table"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="admin-panel" id="admin-reviews" hidden="hidden">
+      <h2>Customer Reviews</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">PRODUCT</th><th scope="col">CUSTOMER</th><th scope="col">Verified Purchase</th><th scope="col">Comment</th><th scope="col">Date of comment</th><th scope="col">Action Items for Admin</th></tr></thead>
+          <tbody id="reviews-table"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="admin-panel" id="admin-orders" hidden="hidden">
+      <h2>Orders</h2>
+      <template id="order-status-options">
+        <option value="Paid">Paid</option>
+        <option value="Processing">Processing</option>
+        <option value="Shipped">Shipped</option>
+        <option value="Completed">Completed</option>
+        <option value="Cancelled">Cancelled</option>
+      </template>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Date</th><th scope="col">Total</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+          <tbody id="orders-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div class="review-order-popover" id="review-order-popover" role="tooltip" hidden="hidden"></div>
+  <script src="products.js"></script>
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

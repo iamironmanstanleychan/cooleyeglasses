@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>index.html</loc></url>
+  <url><loc>product_list.html</loc></url>
+  <url><loc>product.html</loc></url>
+  <url><loc>account.html</loc></url>
+  <url><loc>cart.html</loc></url>
+  <url><loc>checkout.html</loc></url>
+  <url><loc>payment.html</loc></url>
+  <url><loc>order-confirmation.html</loc></url>
+  <url><loc>admin.html</loc></url>
+  <url><loc>terms.html</loc></url>
+  <url><loc>sitemap.html</loc></url>
+</urlset>

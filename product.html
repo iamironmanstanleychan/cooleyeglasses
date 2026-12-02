@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Shop quality eyeglasses, sunglasses, and sports glasses from designer brands at Cooley Eyeglasses in Hong Kong. Free shipping and 100% satisfaction." />
+  <meta name="keywords" content="Eyeglasses, Sunglasses, Sports Glasses, Sportsglasses, Quality Eyeglasses, Authenticated Eyeglasses, 100% Satisfaction, Free Shipping, Hong Kong Eyewear, Adidas, anson benson, below the fringe, Modential" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Designer Eyewear | Cooley Eyeglasses" />
+  <meta property="og:description" content="Shop quality eyeglasses, sunglasses, and sports glasses from designer brands at Cooley Eyeglasses in Hong Kong. Free shipping and 100% satisfaction." />
+  <meta property="og:type" content="product" />
+  <title>Eyewear — Cooley</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+  <main id="content" class="wrap">
+    <a class="back-to-selection" id="back-to-selection" href="product_list.html" hidden>&larr; Back to Selection</a>
+    <div class="pdp" id="pdp"></div>
+    <div id="react-review-root"></div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="products.js"></script>
+  <script src="store.js"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.26.10/babel.min.js" crossorigin></script>
+  <script src="detail.js"></script>
+  <script type="text/babel" data-presets="react">
+    function ProductReviewApp({ productId }) {
+      const [reviews, setReviews] = React.useState([]);
+      const [averageRating, setAverageRating] = React.useState(null);
+      const [filter, setFilter] = React.useState("all");
+      const [user, setUser] = React.useState(null);
+      const [rating, setRating] = React.useState(0);
+      const [comment, setComment] = React.useState("");
+      const [notice, setNotice] = React.useState("");
+
+      function refreshReviews() {
+        const latestReviews = window.Cooley.getReviews(productId);
+        const ratedReviews = latestReviews.filter(
+          (review) => Number.isInteger(Number(review.rating))
+            && Number(review.rating) >= 1
+            && Number(review.rating) <= 5
+        );
+        const average = ratedReviews.length
+          ? ratedReviews.reduce((sum, review) => sum + Number(review.rating), 0) / ratedReviews.length
+          : null;
+        setReviews(latestReviews);
+        setAverageRating(average);
+        setUser(window.Cooley.currentUser());
+      }
+
+      React.useEffect(() => {
+        refreshReviews();
+        if (!window.Cooley.currentUser()) {
+          window.sessionStorage.setItem("cooley_return_product_url", window.location.href);
+        }
+
+        function handleStorage(event) {
+          if (!event.key || event.key === "cooley_reviews" || event.key === "cooley_orders") {
+            refreshReviews();
+          }
+        }
+
+        window.addEventListener("storage", handleStorage);
+        return () => window.removeEventListener("storage", handleStorage);
+      }, [productId]);
+
+      function filteredReviews() {
+        if (filter === "all") return reviews;
+        return reviews.filter((review) => {
+          const stars = Number(review.rating);
+          if (filter === "5") return stars === 5;
+          if (filter === "4") return stars === 4;
+          return stars >= 1 && stars <= 3;
+        });
+      }
+
+      function submitReview(event) {
+        event.preventDefault();
+        const result = window.Cooley.addReview(productId, comment, rating);
+        if (!result.ok) {
+          setNotice(result.message);
+          return;
+        }
+        setNotice("Posted.");
+        setComment("");
+        setRating(0);
+        setFilter("all");
+        refreshReviews();
+      }
+
+      const visibleReviews = filteredReviews();
+
+      return (
+        <section className="reviews" aria-labelledby="customer-reviews-heading">
+          <h2 id="customer-reviews-heading">Customer Reviews</h2>
+          <p className="review-summary">
+            {averageRating !== null && (
+              <span className="review-average-stars" aria-label={`${averageRating.toFixed(1)} out of 5 stars`}>
+                {"★".repeat(Math.round(averageRating))}
+                {"☆".repeat(5 - Math.round(averageRating))}
+                {" "}
+              </span>
+            )}
+            {averageRating === null
+              ? "No star ratings yet"
+              : `${averageRating.toFixed(1)} / 5 average`}
+            {" · "}{reviews.length} {reviews.length === 1 ? "review" : "reviews"}
+          </p>
+          <div className="review-filters" aria-label="Filter reviews by rating">
+            {[
+              ["all", "All"],
+              ["5", "5★"],
+              ["4", "4★"],
+              ["3", "3★ & below"]
+            ].map(([value, label]) => (
+              <button
+                className={`review-filter${filter === value ? " is-active" : ""}`}
+                type="button"
+                aria-pressed={filter === value}
+                key={value}
+                onClick={() => setFilter(value)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          {user ? (
+            <form className="review-form" onSubmit={submitReview}>
+              <label className="review-rating-label">Your rating</label>
+              <div className="review-rating-picker" role="group" aria-label="Choose a star rating">
+                {[1, 2, 3, 4, 5].map((stars) => (
+                  <button
+                    className={`review-star${rating >= stars ? " is-selected" : ""}`}
+                    type="button"
+                    key={stars}
+                    aria-label={`${stars} star${stars === 1 ? "" : "s"}`}
+                    aria-pressed={rating === stars}
+                    onClick={() => setRating(stars)}
+                  >
+                    ★
+                  </button>
+                ))}
+              </div>
+              <label className="review-rating-label" htmlFor="review-comment">Your review</label>
+              <textarea
+                id="review-comment"
+                className="review-comment"
+                rows="4"
+                maxLength="600"
+                required
+                value={comment}
+                placeholder={`Comment as ${user.name || user.email}`}
+                onChange={(event) => setComment(event.target.value)}
+              />
+              <button type="submit" disabled={!rating}>Post Review</button>
+              <p className="added" role="status">{notice}</p>
+            </form>
+          ) : (
+            <p><a href="account.html">Sign in</a> with a registered account to post a review.</p>
+          )}
+          <div id="review-list">
+            {visibleReviews.length ? visibleReviews.map((review) => {
+              const verifiedOrder = window.Cooley.verifiedPurchaseOrder(review.userEmail, review.productId);
+              return (
+                <article className="review" key={review.id}>
+                  <p className="who">
+                    {review.userName} · {String(review.date || "").substring(0, 10)}
+                    {verifiedOrder && (
+                      <a
+                        className="verified-purchase"
+                        href={`order-confirmation.html?id=${encodeURIComponent(verifiedOrder.id)}`}
+                      >
+                        Verified Purchase (Order #{verifiedOrder.id})
+                      </a>
+                    )}
+                  </p>
+                  {review.rating && (
+                    <p className="review-stars" aria-label={`${review.rating} out of 5 stars`}>
+                      {"★".repeat(Number(review.rating))}
+                    </p>
+                  )}
+                  <p>{review.comment}</p>
+                </article>
+              );
+            }) : (
+              <p>{reviews.length ? "No reviews match this rating." : "No reviews yet."}</p>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    const productId = window.Cooley.query().id;
+    const reviewRoot = ReactDOM.createRoot(document.getElementById("react-review-root"));
+    reviewRoot.render(<ProductReviewApp productId={productId} />);
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Account — Cooley Eyeglasses</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+  <main id="content" class="wrap">
+    <a class="back-to-selection" href="index.html">← Back to Home</a>
+    <h1>Your Account</h1>
+    <div id="guest-view" class="split">
+      <section class="panel">
+        <h2>Sign In</h2>
+        <form class="stack" id="signin-form">
+          <label class="field">Email<input id="signin-email" type="email" autocomplete="email" required="required" /></label>
+          <label class="field">Password<input id="signin-password" type="password" autocomplete="current-password" required="required" /></label>
+          <button type="submit">Sign In</button>
+          <p class="msg" id="signin-error" hidden="hidden"></p>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>Create Account</h2>
+        <p>Registered customers can use the WELCOME10 coupon for 10% off.</p>
+        <form class="stack" id="signup-form" novalidate="novalidate">
+          <label class="field">Name<input id="signup-name" type="text" autocomplete="name" /></label>
+          <label class="field">Email<input id="signup-email" type="email" autocomplete="email" required="required" /></label>
+          <label class="field">Phone<input id="signup-phone" type="tel" autocomplete="tel" maxlength="8" inputmode="numeric" required="required" /></label>
+          <label class="field">Address<input id="signup-address" type="text" autocomplete="street-address" required="required" /></label>
+          <label class="field">Password<input id="signup-password" type="password" autocomplete="new-password" maxlength="12" required="required" /></label>
+          <button type="submit">Create Account</button>
+          <p class="msg" id="signup-error" aria-live="polite" hidden="hidden"></p>
+        </form>
+      </section>
+    </div>
+    <section class="panel" id="member-view" hidden="hidden">
+      <h2>Account Details</h2>
+      <p>Email: <span id="member-email"></span></p>
+      <p>Phone: <span id="member-phone"></span></p>
+      <p>Address: <span id="member-address"></span></p>
+      <p>Welcome coupon: <span id="member-code"></span> <a class="btn" id="return-to-review" href="#" hidden="hidden">← Back to Eyewear to Leave Review</a></p>
+      <h2>My Orders</h2>
+      <div id="my-orders"></div>
+      <p><a class="btn" href="orderhistory.html">View Order History</a></p>
+      <button id="logout" type="button">Sign Out</button>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="products.js"></script>
+  <script src="store.js"></script>
+  <script src="account.js"></script>
+</body>
+</html>

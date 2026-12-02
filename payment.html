@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Payment — Cooley Eyeglasses</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+  <main id="content" class="wrap narrow">
+    <h1>Payment</h1>
+    <p id="pay-intro"></p>
+    <section class="panel" id="pay-box">
+      <label class="human"><input id="human" type="checkbox" /> I am ready to pay</label>
+      <div class="pay-panel" id="pay-panel" hidden="hidden">
+        <p>Scan the demonstration QR code to complete the simulated payment.</p>
+        <canvas id="qr" width="210" height="210" aria-label="Demonstration payment QR code"></canvas>
+        <p>Confirming in <span class="tick" id="tick">5</span></p>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="products.js"></script>
+  <script src="store.js"></script>
+  <script src="payment.js"></script>
+</body>
+</html>

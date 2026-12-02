@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Browse quality eyeglasses, sunglasses, and sports glasses from 17 designer eyewear brands at Cooley Eyeglasses in Hong Kong. Free shipping and 100% satisfaction." />
+  <meta name="keywords" content="Eyeglasses, Sunglasses, Sports Glasses, Sportsglasses, Quality Eyeglasses, Authenticated Eyeglasses, 100% Satisfaction, Free Shipping, Hong Kong Eyewear, Adidas, anson benson, below the fringe, Modential" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Eyewear Collection | Cooley Eyeglasses" />
+  <meta property="og:description" content="Browse quality eyeglasses, sunglasses, and sports glasses from 17 designer eyewear brands at Cooley Eyeglasses in Hong Kong. Free shipping and 100% satisfaction." />
+  <meta property="og:type" content="website" />
+  <title>Eyewear Collection — Cooley</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+  <main id="content">
+    <div class="collection-banner"><img id="collection-banner" src="Banner/BANNER_VIEWALL.jpg" alt="Eyewear collection" /></div>
+    <section class="wrap">
+      <h1 id="list-title">All Eyewear</h1>
+      <div class="toolbar" aria-label="Product list options">
+        <label>Brand
+          <select id="brand" name="brand"></select>
+        </label>
+        <label>Sort By
+          <select id="sort" name="sort">
+            <option value="">Default</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </label>
+      </div>
+      <nav class="filters" id="filters" aria-label="Filter products in this brand"></nav>
+      <h2 class="count" id="result-count"></h2>
+      <div class="product-grid" id="grid"></div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="products.js"></script>
+  <script src="store.js"></script>
+  <script src="list.js"></script>
+</body>
+</html>
