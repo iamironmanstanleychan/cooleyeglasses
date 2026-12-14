@@ -37,6 +37,8 @@
     renderSummary(session);
 
     function place(user) {
+      // Checkout has two stages. This stage creates a temporary "pending"
+      // order and moves to payment.html. The order is not saved permanently yet.
       var signedInUser = Cooley.currentUser();
       var couponUser = signedInUser && signedInUser.email === user.email ? signedInUser : null;
       Cooley.armCoupon(couponUser);
@@ -44,6 +46,8 @@
       var totals = Cooley.totals(lines, on);
       var items = [];
       for (var i = 0; i < lines.length; i++) {
+        // Copy only the information needed by the order. The original product
+        // object is not stored, because product details may change later.
         items.push({
           id: lines[i].product.id,
           brand: lines[i].product.brand,
@@ -62,6 +66,8 @@
         coupon: on ? "WELCOME10" : "",
         createdAt: new Date().toISOString()
       });
+      // The pending order is kept in browser storage so payment.html can read
+      // it after this page navigation.
       location.href = "payment.html";
     }
 

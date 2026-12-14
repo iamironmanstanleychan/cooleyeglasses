@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cooley Eyeglasses README</title>
+  <link rel="stylesheet" href="sitemap.css" />
+</head>
+<body>
+  <div class="wrap">
+<h1 class="sitemap-heading" aria-label="Cool Eyeglasses README">
+  <span aria-hidden="true">Cool</span>
+  <span class="eyeglasses-logo" aria-hidden="true"></span>
+  <span aria-hidden="true">README</span>
+</h1>
+<p>A static, browser-based eyewear storefront and store administration demo.</p>
+<p>The project uses HTML, CSS, and JavaScript only. It does not require a backend,
+database, npm packages, or a build step.</p>
+<h2>Prerequisites</h2>
+<ul>
+<li>A modern web browser such as Chrome, Edge, Firefox, or Safari.</li>
+<li>Optional: Python 3, if you want to run the site through a local web server.</li>
+</ul>
+<p>For VS Code, use the <strong>Five Server</strong> extension:</p>
+<ul>
+<li>Extension ID: <code>yandeu.five-server</code></li>
+<li>Do not use <code>ritwickdey.LiveServer</code> for this project.</li>
+</ul>
+<p>No package installation or dependency setup is required.</p>
+<h2>Installation and Running the Site</h2>
+<ol>
+<li><p>Download or clone this repository.</p>
+</li>
+<li><p>Open a terminal in the project folder.</p>
+</li>
+<li><p>Start a local web server:</p>
+<pre><code class="language-bash">python3 -m http.server 5500
+</code></pre>
+</li>
+<li><p>Open <code>http://localhost:5500/index.html</code> in a browser.</p>
+</li>
+</ol>
+<p>Alternatively, in VS Code:</p>
+<ol>
+<li>Install the <code>yandeu.five-server</code> extension.</li>
+<li>Open the project folder in VS Code.</li>
+<li>Start Five Server from the VS Code command palette or status bar.</li>
+<li>Open the generated local URL, <code>http://localhost:5500</code>.</li>
+</ol>
+<p>You can also open <code>index.html</code> directly from the file system. A local server is
+recommended because it provides a consistent browser origin and makes
+<code>localStorage</code> behavior easier to test.</p>
+<h2>Default Passwords</h2>
+<h3>Store Admin</h3>
+<ul>
+<li>Page: <code>admin.html</code></li>
+<li>Password: <code>ADMIN4321</code></li>
+</ul>
+<p>The admin password is checked by a SHA-256 digest in <code>admin.js</code>. The admin
+session is kept in <code>sessionStorage</code> and automatically locks after five minutes
+of inactivity.</p>
+<h3>Default Customer Accounts</h3>
+<table>
+<thead>
+<tr>
+<th>Email</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>gtc@elchk.org.hk</code></td>
+<td><code>hk12345678</code></td>
+</tr>
+<tr>
+<td><code>headoffice@cice.edu.hk</code></td>
+<td><code>hk12345678</code></td>
+</tr>
+</tbody></table>
+<p>These accounts are demo/seed accounts. They are not real customer accounts.</p>
+<p>For a newly registered customer account, the password must contain 4 to 12
+characters, use letters and numbers only, and include at least one letter and
+one number.</p>
+<h2>Default Orders</h2>
+<p>The first browser session creates two demo orders when no saved order data
+exists:</p>
+<table>
+<thead>
+<tr>
+<th>Order ID</th>
+<th>Customer</th>
+<th>Status</th>
+<th>Items</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DEMO-ORDER-001</code></td>
+<td><code>gtc@elchk.org.hk</code></td>
+<td><code>Paid</code></td>
+<td>One unit of the first visible product</td>
+</tr>
+<tr>
+<td><code>DEMO-ORDER-002</code></td>
+<td><code>headoffice@cice.edu.hk</code></td>
+<td><code>Completed</code></td>
+<td>One unit each of the second and third visible products</td>
+</tr>
+</tbody></table>
+<p>The demo orders use the current visible product catalog. If products are
+changed or hidden, the demo order items may be updated to match the available
+products.</p>
+<h2>Default Reviews</h2>
+<p>The first browser session creates three demo reviews when no saved review data
+exists:</p>
+<table>
+<thead>
+<tr>
+<th>Review ID</th>
+<th>Customer</th>
+<th>Rating</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DEMO-REVIEW-001</code></td>
+<td>GTC ELCHK</td>
+<td>5</td>
+<td><code>Make me look cool and trendy!</code></td>
+</tr>
+<tr>
+<td><code>DEMO-REVIEW-002</code></td>
+<td>CICE Head Office</td>
+<td>5</td>
+<td><code>Lightweight fit for outdoor cycling and running.</code></td>
+</tr>
+<tr>
+<td><code>DEMO-REVIEW-003</code></td>
+<td>CICE Head Office</td>
+<td>5</td>
+<td><code>Efficient shipping directly to my home address.</code></td>
+</tr>
+</tbody></table>
+<p>The demo review product IDs are assigned to the first three visible products.
+The review date is created when the demo data is first seeded.</p>
+<h2>How Data Is Stored</h2>
+<p>This project does not use a server or database. Data is stored in the current
+browser&#39;s <code>localStorage</code>:</p>
+<ul>
+<li><code>cooley_products</code>: product catalog and stock flags.</li>
+<li><code>cooley_users</code>: registered customer accounts.</li>
+<li><code>cooley_session</code>: signed-in customer session.</li>
+<li><code>cooley_cart</code>: shopping cart.</li>
+<li><code>cooley_orders</code>: orders.</li>
+<li><code>cooley_reviews</code>: reviews.</li>
+<li><code>cooley_coupon</code>: coupon state.</li>
+<li><code>cooley_pending</code>: temporary checkout order.</li>
+</ul>
+<p>The site also uses <code>window.name</code> as a fallback for pages opened with <code>file://</code>.</p>
+<p>Because the data is browser-local:</p>
+<ul>
+<li>A different browser, browser profile, device, or PC will not see the changes.</li>
+<li>Clearing browser storage removes the saved changes.</li>
+<li>Private/incognito browsing may not retain changes.</li>
+<li>Other tabs on the same browser and website origin can receive storage updates.</li>
+</ul>
+<h2>Admin Changes and Publishing</h2>
+<p>Changes made in Store Admin are saved to the current browser&#39;s local storage.
+They do not automatically update the repository or another PC.</p>
+<p>The <strong>Export products.js</strong> button downloads the current product catalog as a
+<code>products.js</code> file. To publish those changes for all users:</p>
+<ol>
+<li>Export <code>products.js</code> from Store Admin.</li>
+<li>Replace the existing <code>products.js</code> in the project with the downloaded file.</li>
+<li>Upload/publish the updated project to the web host.</li>
+</ol>
+<p>The export does not automatically replace the project file or upload anything.</p>
+<h2>Resetting Demo Data</h2>
+<p>In Store Admin, the <strong>Reset Demo Data</strong> button resets demo products, cart,
+orders, reviews, and checkout state. Registered customer accounts are kept.</p>
+<p>To restore the original seed data in a browser, clear that website&#39;s browser
+storage and reload the site. The seed users, orders, and reviews will then be
+created again.</p>
+<h2>Project Files</h2>
+<h3>Folder and File Tree</h3>
+<pre><code class="language-text">cooleyeglasses/
+├── index.html              # Customer home page
+├── product_list.html       # Product listing page
+├── product.html            # Individual product and review page
+├── account.html            # Sign-in and registration page
+├── cart.html               # Shopping cart
+├── checkout.html           # Checkout details
+├── payment.html            # Payment simulation
+├── order-confirmation.html # Confirmation after an order
+├── orderhistory.html       # Customer order history
+├── sitemap.html            # Sitemap
+├── terms.html              # Terms and policies
+├── admin.html              # Store Admin interface
+├── products.js             # Default product and brand catalog
+├── store.js                # Shared browser storage and store logic
+├── style.css               # Customer storefront styles
+├── admin.css               # Store Admin styles
+├── home.js                 # Home-page banner and showcase
+├── list.js                 # Product-list filtering
+├── detail.js               # Product details and reviews
+├── account.js              # Customer account actions
+├── cart.js                 # Cart actions
+├── checkout.js             # Pending-order creation
+├── payment.js              # Final order creation
+├── confirm.js              # Order-confirmation display
+├── orderhistory.js         # Order-history display
+├── admin.js                # Store Admin actions
+├── Banner/                 # Homepage and category banner images
+└── BrandModel/             # Product images organized by brand/category
+</code></pre>
+<p>The project also contains helper files such as <code>cleanup.py</code>, <code>sitemap.xml</code>,
+and <code>README.md</code>. <code>cleanup.py</code> is a repository maintenance helper and is not
+needed to run the website.</p>
+<h3>How the Files Are Connected</h3>
+<p>The website is a set of linked static HTML pages. Each page loads the shared
+JavaScript files it needs:</p>
+<ol>
+<li><code>products.js</code> defines the default catalog:
+<code>window.COOLEY_PRODUCTS</code> and <code>window.COOLEY_BRANDS</code>.</li>
+<li><code>store.js</code> loads that default catalog and manages browser-local data in
+<code>localStorage</code>. It exposes shared functions through <code>window.Cooley</code>.</li>
+<li>A page-specific JavaScript file reads or updates the shared data:
+<code>home.js</code>, <code>list.js</code>, <code>detail.js</code>, <code>account.js</code>, <code>cart.js</code>,
+<code>checkout.js</code>, <code>payment.js</code>, <code>confirm.js</code>, <code>orderhistory.js</code>, or <code>admin.js</code>.</li>
+<li>The HTML page provides the elements that the page-specific JavaScript
+finds by their IDs and updates.</li>
+<li><code>style.css</code> controls the customer pages, while <code>admin.css</code> controls
+<code>admin.html</code>.</li>
+</ol>
+<p>The normal load order is:</p>
+<pre><code class="language-text">HTML page
+  -&gt; products.js (default catalog)
+  -&gt; store.js (shared storage and functions)
+  -&gt; page-specific JavaScript
+  -&gt; CSS already linked by the HTML page
+</code></pre>
+<p>For example, <code>index.html</code> loads <code>products.js</code>, <code>store.js</code>, and <code>home.js</code>.
+<code>home.js</code> asks <code>store.js</code> for products and uses the HTML elements in
+<code>index.html</code> to display the banners and product showcase.</p>
+<h3>Main User Flow</h3>
+<pre><code class="language-text">index.html
+  -&gt; product_list.html
+  -&gt; product.html
+  -&gt; cart.html
+  -&gt; checkout.html
+  -&gt; payment.html
+  -&gt; order-confirmation.html
+</code></pre>
+<ul>
+<li><code>list.js</code> filters and displays products from <code>store.js</code>.</li>
+<li><code>detail.js</code> displays one product and allows registered customers to review it.</li>
+<li><code>cart.js</code> adds or removes cart items.</li>
+<li><code>checkout.js</code> creates a temporary pending order.</li>
+<li><code>payment.js</code> turns the pending order into a saved order.</li>
+<li><code>confirm.js</code> displays the saved order.</li>
+<li><code>orderhistory.js</code> displays orders belonging to the signed-in customer.</li>
+</ul>
+<h3>Admin Flow</h3>
+<pre><code class="language-text">admin.html
+  -&gt; products.js (default catalog)
+  -&gt; store.js (browser-local data)
+  -&gt; admin.js (admin controls)
+</code></pre>
+<p><code>admin.js</code> reads and updates products, users, reviews, and orders through
+<code>store.js</code>. The <strong>Export products.js</strong> button downloads the current browser-
+local catalog, but it does not replace the project file automatically.</p>
+  </div>
+</body>
+</html>

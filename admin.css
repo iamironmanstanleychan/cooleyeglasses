@@ -109,6 +109,31 @@ button.btn-ghost:hover {
   margin-bottom: 0;
 }
 
+.admin-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.35em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.admin-heading > span {
+  flex-shrink: 0;
+}
+
+.admin-heading .eyeglasses-logo {
+  display: inline-block;
+  flex: 0 0 3em;
+  width: 3em;
+  height: 1.25em;
+  aspect-ratio: 8727 / 3672;
+  background-image: url("Banner/logo_icon.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
 .back-link {
   color: #444444;
   font-size: 12px;
@@ -269,6 +294,13 @@ h2 {
 
 .actions {
   margin-top: 12px;
+}
+
+.admin-help {
+  color: #555b61;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 8px 0 12px;
 }
 
 .filter-toolbar {

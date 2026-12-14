@@ -483,10 +483,14 @@
       product.isBestSeller = row.querySelector('[data-flag="isBestSeller"]').checked;
       product.isSale = row.querySelector('[data-flag="isSale"]').checked;
       product.isFeatured = row.querySelector('[data-flag="isFeatured"]').checked;
+      // The No Stock checkbox is a manual availability control. Checking it
+      // sets noStock to true; the storefront then hides this product.
       product.noStock = row.querySelector('[data-flag="noStock"]').checked;
       var discountPercent = Number(row.querySelector(".sale-discount").value);
       var discountValid = isFinite(discountPercent) && discountPercent >= 0 && discountPercent <= 100;
       if (discountValid) product.saleDiscountPercent = discountPercent;
+      // Save the complete product list to browser storage. This is where the
+      // admin's manual stock change becomes visible to storefront pages.
       Cooley.saveProducts(products);
       row.className = product.noStock === true ? "is-no-stock" : "";
       updateRowPrice(row, product);

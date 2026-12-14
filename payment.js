@@ -56,6 +56,8 @@
     var finished = false;
 
     function finish() {
+      // This function runs after the payment simulation has finished. It turns
+      // the temporary pending order into a permanent browser-local order.
       if (finished) return;
       finished = true;
       var again = Cooley.getPending();
@@ -65,6 +67,8 @@
       }
       var orders = Cooley.getOrders();
       var customer = Cooley.userByEmail(again.email);
+      // Build the final order object. The item quantities are recorded for the
+      // receipt, but no product quantity is decremented here.
       var order = {
         id: "CE" + Date.now(),
         email: again.email,
@@ -80,7 +84,10 @@
         createdAt: new Date().toISOString()
       };
       orders.unshift(order);
+      // saveOrders writes the order list to localStorage through store.js.
+      // It also updates first-order coupon information for the registered user.
       Cooley.saveOrders(orders);
+      // Remove temporary checkout data after the order is successfully saved.
       Cooley.clearPending();
       Cooley.clearCart();
       location.replace("order-confirmation.html?id=" + encodeURIComponent(order.id));

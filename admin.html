@@ -11,7 +11,11 @@
   <main class="admin-gate" id="admin-gate">
     <form class="gate-card" id="admin-login-form">
       <a class="back-link" href="index.html">Customer storefront</a>
-      <h1>Store Administration</h1>
+      <h1 class="admin-heading" aria-label="Cool Eyeglasses Store Admin">
+        <span aria-hidden="true">Cool</span>
+        <span class="eyeglasses-logo" aria-hidden="true"></span>
+        <span aria-hidden="true">Store Admin</span>
+      </h1>
       <p>Enter the administrator password to continue.</p>
       <label class="field" for="admin-password">Password
         <input id="admin-password" type="password" autocomplete="current-password" maxlength="128" required="required" />
@@ -28,7 +32,11 @@
     <header class="admin-header">
       <div>
         <a class="back-link" href="index.html">Customer storefront</a>
-        <h1>Store Administration</h1>
+        <h1 class="admin-heading" aria-label="Cool Eyeglasses Store Admin">
+          <span aria-hidden="true">Cool</span>
+          <span class="eyeglasses-logo" aria-hidden="true"></span>
+          <span aria-hidden="true">Store Admin</span>
+        </h1>
       </div>
       <button class="btn-ghost" id="lock-admin" type="button">Lock Admin</button>
     </header>
@@ -47,6 +55,12 @@
           <button class="btn-ghost" id="export-products" type="button">Export products.js</button>
         </div>
       </div>
+      <p class="admin-help">
+        The Export products.js button downloads a file containing your current
+        browser-local changes. You would need to replace the existing products.js
+        file in the website/project with that downloaded file, then publish or
+        upload the updated project, for the changes to appear on another PC.
+      </p>
       <div class="editor">
         <h2 id="product-form-title">Add a product</h2>
         <form id="product-form">
@@ -79,6 +93,11 @@
             <button type="submit">Save Product</button>
             <button class="btn-ghost" id="reset-demo" type="button">Reset Demo Data</button>
           </div>
+          <p class="admin-help">
+            <strong>Reset Demo Data:</strong> restores the demo products, cart,
+            orders, reviews, and checkout state in this browser. Registered
+            customer accounts are kept.
+          </p>
         </form>
       </div>
       <div class="filter-toolbar" aria-label="Filter products">

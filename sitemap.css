@@ -1,0 +1,165 @@
+body {
+  margin: 0;
+  padding: 48px 24px;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  background-color: #ffffff;
+  color: #111111;
+  line-height: 1.6;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #111111;
+  text-decoration: none;
+  border-bottom: 1px solid #111111;
+  padding-bottom: 2px;
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 8px 0;
+}
+
+h1.heading-with-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: 0;
+}
+
+h1.heading-with-logo::before {
+  content: "";
+  display: block;
+  width: 25%;
+  aspect-ratio: 8727 / 3672;
+  background-image: url("Banner/logo_icon.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+h1.sitemap-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+h1.sitemap-heading .eyeglasses-logo {
+  display: inline-block;
+  flex: 0 0 12.5%;
+  width: 12.5%;
+  aspect-ratio: 8727 / 3672;
+  background-image: url("Banner/logo_icon.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+h2,
+h3 {
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  margin-top: 32px;
+}
+
+h2 {
+  font-size: 20px;
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 8px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+p.subtitle {
+  font-size: 13px;
+  color: #555555;
+  margin: 0 0 32px 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+ul.sitemap-list {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+ul.sitemap-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+ul.sitemap-list li a {
+  color: #111111;
+  text-decoration: none;
+}
+
+ul.sitemap-list li a:hover {
+  text-decoration: underline;
+}
+
+.footer-note {
+  margin-top: 32px;
+  font-size: 12px;
+  color: #777777;
+}
+
+a {
+  color: #111111;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px;
+  font-size: 13px;
+}
+
+th,
+td {
+  border: 1px solid #e5e5e5;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background-color: #f7f7f7;
+  font-weight: 600;
+}
+
+code {
+  background-color: #f4f4f4;
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-size: 0.9em;
+}
+
+pre {
+  background-color: #f4f4f4;
+  border: 1px solid #e5e5e5;
+  overflow-x: auto;
+  padding: 14px;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+}

@@ -1,7 +1,15 @@
-/* Shared store logic. Runtime state stays in localStorage (and window.name for file:// pages). */
+/*
+ * Shared store logic.
+ *
+ * Runtime state is browser-only: it is saved in localStorage, with window.name
+ * used as a fallback for file:// pages. It is not sent to a server or shared
+ * with another browser or device.
+ */
 (function () {
   "use strict";
 
+  // These keys are the individual browser-storage entries used by the site.
+  // A key is used to store a JSON string, not a JavaScript object directly.
   var KEYS = [
     "cooley_products",
     "cooley_hidden_brands",
@@ -22,6 +30,8 @@
   }
 
   function readName() {
+    // window.name is used only when pages are opened with file://. It provides
+    // a second browser-local place to keep the state when localStorage is limited.
     try {
       if (!window.name || window.name.charAt(0) !== "{") return null;
       var data = JSON.parse(window.name);
@@ -31,6 +41,8 @@
   };
 
   function readLS() {
+    // Read the persisted state from localStorage. localStorage is scoped to the
+    // browser profile and website origin, so other browsers/devices cannot read it.
     var data = { __cooley: 1, rev: 0 };
     try {
       data.rev = Number(localStorage.getItem("cooley_rev") || 0);
@@ -51,6 +63,8 @@
   }
 
   function writeThrough(src) {
+    // Keep both browser-local storage locations in sync. The revision number
+    // (rev) is used to choose the newer copy when the page starts.
     var blob = { __cooley: 1, rev: Number(src.rev) || 0 };
     for (var i = 0; i < KEYS.length; i++) {
       if (src[KEYS[i]] != null) blob[KEYS[i]] = src[KEYS[i]];
@@ -69,16 +83,22 @@
 
   var memory = readName();
   var disk = readLS();
+  // Choose the copy with the larger revision number, then write that copy back
+  // to both storage locations.
   var state = adopt(memory && (Number(memory.rev) || 0) > (Number(disk.rev) || 0) ? memory : disk);
   writeThrough(state);
 
   window.addEventListener("storage", function (event) {
+    // The storage event fires in another tab when that tab changes localStorage.
+    // Reload the state here so open tabs can see the same browser-local data.
     if (!event.key || event.key === "cooley_rev" || KEYS.indexOf(event.key) !== -1) {
       state = adopt(readLS());
     }
   });
 
   function persist() {
+    // Every change increments the revision number before writing. This helps the
+    // page distinguish a newer state from an older saved copy.
     state.rev = (Number(state.rev) || 0) + 1;
     writeThrough(state);
   }
@@ -401,6 +421,9 @@
   }
 
   function saveProducts(list) {
+    // Product availability is stored in this browser's cooley_products value.
+    // noStock means "this product is unavailable." It is a manual admin flag:
+    // placing an order does not automatically change it.
     normalizeProductFlags(list);
     state.cooley_products = JSON.stringify(list);
     persist();
@@ -824,6 +847,9 @@
   }
 
   function saveOrders(list) {
+    // Saving an order records it in this browser only. This function updates
+    // order and first-order coupon information, but it never edits products.
+    // Stock availability is managed separately by the admin controls.
     var previousOrders = getOrders();
     var previousIds = {};
     for (var i = 0; i < previousOrders.length; i++) previousIds[previousOrders[i].id] = true;
