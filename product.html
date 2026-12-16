@@ -20,14 +20,17 @@
     <div id="react-review-root"></div>
   </main>
   <div id="site-footer"></div>
+  <!-- Load catalog and shared store code before the React review widget uses them. -->
   <script src="products.js"></script>
   <script src="store.js"></script>
+  <!-- React renders the reviews; Babel compiles the JSX in the inline script below. -->
   <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone@7.26.10/babel.min.js" crossorigin></script>
   <script src="detail.js"></script>
   <script type="text/babel" data-presets="react">
     function ProductReviewApp({ productId }) {
+      // React state drives only this review widget; the shared store handles persistence.
       const [reviews, setReviews] = React.useState([]);
       const [averageRating, setAverageRating] = React.useState(null);
       const [filter, setFilter] = React.useState("all");
@@ -37,6 +40,7 @@
       const [notice, setNotice] = React.useState("");
 
       function refreshReviews() {
+        // Read reviews through the shared store and calculate the average from valid 1-5 ratings.
         const latestReviews = window.Cooley.getReviews(productId);
         const ratedReviews = latestReviews.filter(
           (review) => Number.isInteger(Number(review.rating))
@@ -57,6 +61,7 @@
           window.sessionStorage.setItem("cooley_return_product_url", window.location.href);
         }
 
+        // Refresh when another same-origin tab changes review/order storage; remove the listener on cleanup.
         function handleStorage(event) {
           if (!event.key || event.key === "cooley_reviews" || event.key === "cooley_orders") {
             refreshReviews();
@@ -194,6 +199,7 @@
     }
 
     const productId = window.Cooley.query().id;
+    // React owns this one mount point; the rest of the product page is built by detail.js with the DOM API.
     const reviewRoot = ReactDOM.createRoot(document.getElementById("react-review-root"));
     reviewRoot.render(<ProductReviewApp productId={productId} />);
   </script>

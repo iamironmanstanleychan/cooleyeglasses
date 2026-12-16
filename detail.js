@@ -12,6 +12,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    // This page uses the shared catalog/store API, then creates the product detail UI with native DOM methods.
     var product = Cooley.getProduct(Cooley.query().id);
     var root = document.getElementById("pdp");
     if (!product) {
@@ -41,6 +42,7 @@
     var descriptionMeta = document.querySelector('meta[name="description"]');
     if (descriptionMeta) descriptionMeta.setAttribute("content", description);
 
+    // Build the gallery from the product's image fields; thumbnail buttons update the main image.
     var gallery = document.createElement("div");
     var viewer = document.createElement("div");
     viewer.className = "viewer";

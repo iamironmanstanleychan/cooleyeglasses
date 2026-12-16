@@ -54,6 +54,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    // The URL supplies the active brand/category/flag filters; this script builds the controls and results with DOM APIs.
     sessionStorage.setItem("cooley_last_list_url", location.href);
 
     var params = Cooley.query();
@@ -113,6 +114,7 @@
       });
     });
 
+    // Category chips match product.category; merchandising chips match boolean product flags.
     var chips = [
       ["New Arrivals", { category: "", filter: "new" }],
       ["Featured", { category: "", filter: "featured" }],
@@ -135,6 +137,7 @@
       if (!brandProducts) return true;
       var category = chip.category;
       var filter = chip.filter;
+      // When both are set, a product must match both its category and its flag.
       return brandProducts.some(function (product) {
         if (category && product.category !== category) return false;
         if (filter === "new" && !product.isNewArrival) return false;
