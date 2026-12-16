@@ -1,9 +1,11 @@
+
 /*
  * Auto-generated from the BrandModel folders on disk. This is JavaScript data
  * (global object/array literals), not a standalone JSON file. Each product's
  * category reflects its eyewear subfolder; merchandising flags are independent
  * fields that can apply across categories. Retail prices are HKD rounded to the nearest 10.
  */
+
 window.COOLEY_BRANDS = [
   {
     "name": "Adidas",

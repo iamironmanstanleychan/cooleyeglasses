@@ -106,7 +106,9 @@
   function getJSON(key, fallback) {
     if (state[key] == null) return fallback;
     try {
+
       // Stored values are JSON strings; parse them back into objects or arrays for the app.
+
       return JSON.parse(state[key]);
     } catch (err) {
       return fallback;
@@ -998,7 +1000,9 @@
   }
 
   function productFlagBadges(product) {
+
     // Convert independent product flags into DOM badges; these flags are separate from category.
+
     var badges = document.createElement("span");
     badges.className = "product-badge-list";
     var flags = [
